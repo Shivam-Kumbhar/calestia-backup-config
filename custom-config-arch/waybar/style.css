@@ -1,0 +1,91 @@
+* {
+  border: none;
+  font-family: "JetBrainsMono Nerd Font Mono", "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+window#waybar {
+  background: transparent;
+  color: #ffffff;
+}
+
+.modules-left {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+#custom-arch {
+  background-image: url("/home/sweet/.config/waybar/arch.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 18px;
+  min-width: 20px;
+  padding: 0;
+  margin: 0 2px 0 4px;
+}
+
+#workspaces {
+  padding: 0;
+  margin: 0;
+}
+
+#workspaces button {
+  background: transparent;
+  min-width: 14px;
+  padding: 0 4px;
+  margin: 2px 1px;
+  color: #8b949e;
+  border-radius: 6px;
+}
+
+#workspaces button.occupied {
+  color: #42A5F5;
+}
+
+#workspaces button.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #42A5F5;
+}
+
+#network, #bluetooth, #disk, #cpu, #memory, #battery, #pulseaudio, #clock, #custom-separator {
+  padding: 0 5px;
+}
+
+#battery.warning {
+  color: #E5C07B;
+}
+
+#battery.critical {
+  color: #E06C75;
+}
+
+#custom-power {
+  color: #E06C75;
+  padding: 0 8px 0 4px;
+}
+
+#window, #tray, #clock {
+  background: transparent;
+}
+
+#tray {
+  padding-right: 2px;
+}
+
+#tray * {
+  padding: 0;
+}
+
+#tray menu {
+  padding: 5px 0;
+  margin: 0;
+  border: 1px solid #555;
+}
+
+#tray menu menuitem {
+  padding: 4px 12px;
+}
+
+#tray menu menuitem:hover {
+  background: rgba(66, 165, 245, 0.25);
+}

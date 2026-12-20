@@ -1,0 +1,109 @@
+{
+	"layer": "top",
+	"position": "top",
+	"height": 28,
+
+	"modules-left": [ "custom/arch", "hyprland/workspaces" ],
+	"modules-center": [ "hyprland/window" ],
+	"modules-right": [ "tray", "custom/separator", "network", "bluetooth", "custom/separator", "disk", "cpu", "memory", "battery", "pulseaudio", "custom/separator", "clock", "custom/power" ],
+
+	"hyprland/workspaces": {
+		"format": "{id}",
+		"on-click": "activate",
+		"persistent-workspaces": {
+			"*": 5
+		}
+	},
+
+	"hyprland/window": {
+		"format": "{title}",
+		"max-length": 60
+	},
+
+	"tray": {
+		"icon-size": 16,
+		"spacing": 10
+	},
+
+	"battery": {
+		"interval": 10,
+		"states": {
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "<span color='#98C379'>{icon}</span> {capacity}%",
+		"format-charging": "<span color='#61AFEF'>󰂄</span> {capacity}%",
+		"format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+	},
+
+	"pulseaudio": {
+		"scroll-step": 5,
+		"max-volume": 150,
+		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"on-click-right": "pavucontrol",
+		"format": "<span color='#e5c07b'>{icon}</span> {volume}%",
+		"format-muted": "<span color='#e5c07b'></span> muted",
+		"format-icons": {
+			"default": "",
+			"muted": "",
+			"headphones": ""
+		}
+	},
+
+	"custom/arch": {
+		"format": " ",
+		"tooltip": false,
+		"on-click": "pkill fuzzel || fuzzel"
+	},
+
+	"custom/power": {
+		"format": "⏻",
+		"tooltip": false,
+		"on-click": "sh -c 'c=$(printf \"Lock\\nSleep\\nReboot\\nShutdown\" | fuzzel --dmenu -p \"Power > \"); case \"$c\" in Lock) hyprlock;; Sleep) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac'"
+	},
+
+	"custom/separator": {
+		"format": "<span color='#555'>|</span>",
+		"interval": "once",
+		"tooltip": false
+	},
+
+	"cpu": {
+		"interval": 2,
+		"format": "<span color='#E06C75'></span> {usage}%"
+	},
+
+	"memory": {
+		"interval": 2,
+		"format": "<span color='#98C379'></span> {percentage}%"
+	},
+
+	"disk": {
+		"interval": 30,
+		"paths": ["/"],
+		"format": "<span color='#C678DD'>󰋊</span> {percentage_used}%"
+	},
+
+	"clock": {
+		"interval": 1,
+		"format": "{:%d/%m/%Y  %H:%M:%S}",
+		"format-alt": "{:%d/%m/%Y  %H:%M}"
+	},
+
+	"network": {
+		"interval": 3,
+		"format-ethernet": "<span color='#61AFEF'>󰈀</span> up",
+		"format-wifi": "<span color='#61AFEF'></span> {essid}",
+		"format-unknown": "<span color='#61AFEF'>󰈂</span> up",
+		"format-disconnected": "<span color='#E06C75'></span> down",
+		"on-click": "nm-connection-editor"
+	},
+
+	"bluetooth": {
+		"interval": 5,
+		"format": "<span color='#5C6370'>󰂯</span> off",
+		"format-disabled": "<span color='#5C6370'>󰂯</span> off",
+		"format-connected": "<span color='#61AFEF'>󰂯</span> on",
+		"on-click": "blueman-manager"
+	}
+}
