@@ -53,13 +53,13 @@
 	"custom/arch": {
 		"format": " ",
 		"tooltip": false,
-		"on-click": "pkill fuzzel || fuzzel"
+		"on-click": "pkill -x rofi || rofi -show drun -theme ~/.config/rofi/launcher.rasi"
 	},
 
 	"custom/power": {
 		"format": "⏻",
 		"tooltip": false,
-		"on-click": "sh -c 'c=$(printf \"Lock\\nSleep\\nReboot\\nShutdown\" | fuzzel --dmenu -p \"Power > \"); case \"$c\" in Lock) hyprlock;; Sleep) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac'"
+		"on-click": "pkill -x wlogout || wlogout -b 2 -c 0 -r 0 -L 580 -R 580 -T 280 -B 280 -p layer-shell"
 	},
 
 	"custom/separator": {

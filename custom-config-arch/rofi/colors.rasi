@@ -1,0 +1,7 @@
+* {
+    bg: rgba(24, 28, 34, 0.45);
+    fg: #e8ecf1;
+    accent: #d36e0a;
+    accent-soft: rgba(198, 153, 109, 0.88);
+    border-color: rgba(198, 153, 109, 0.45);
+}

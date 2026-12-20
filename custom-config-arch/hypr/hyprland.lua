@@ -12,7 +12,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 ------------------
 
 local terminal    = "alacritty"
-local menu        = "pkill fuzzel || fuzzel"
+local menu        = "pkill -x rofi || rofi -show drun -theme " .. os.getenv("HOME") .. "/.config/rofi/launcher.rasi"
 local browser     = "firefox"
 local editor      = "code"
 local fileManager = "thunar"
@@ -132,24 +132,24 @@ hl.config({
     },
 })
 
-hl.curve("easeOutQuint",      { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
-hl.curve("linear",            { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
-hl.curve("almostLinear",      { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
-hl.curve("quick",             { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
-hl.curve("standard",          { type = "bezier", points = { { 0.2, 0 }, { 0, 1 } } })
-hl.curve("specialWorkSwitch", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
+-- Stock HyDE animation curves & transitions
+hl.curve("wind",   { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+hl.curve("winIn",  { type = "bezier", points = { { 0.1, 1.1 },  { 0.1, 1.1 } } })
+hl.curve("winOut", { type = "bezier", points = { { 0.3, -0.3 }, { 0, 1 } } })
+hl.curve("liner",  { type = "bezier", points = { { 1, 1 },      { 1, 1 } } })
 
-hl.animation({ leaf = "global",           enabled = true, speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",           enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",          enabled = true, speed = 4.79, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn",        enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",       enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",           enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",          enabled = true, speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",             enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",           enabled = true, speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "workspaces",       enabled = true, speed = 5,    bezier = "standard",          style = "slide" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4,    bezier = "specialWorkSwitch", style = "slidefadevert 15%" })
+hl.animation({ leaf = "global",           enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 6,  bezier = "wind",   style = "slide" })
+hl.animation({ leaf = "windowsIn",        enabled = true, speed = 6,  bezier = "winIn",  style = "slide" })
+hl.animation({ leaf = "windowsOut",       enabled = true, speed = 5,  bezier = "winOut", style = "slide" })
+hl.animation({ leaf = "windowsMove",      enabled = true, speed = 5,  bezier = "wind",   style = "slide" })
+hl.animation({ leaf = "border",           enabled = true, speed = 1,  bezier = "liner" })
+hl.animation({ leaf = "borderangle",      enabled = true, speed = 30, bezier = "liner",  style = "loop" })
+hl.animation({ leaf = "fade",             enabled = true, speed = 10, bezier = "default" })
+hl.animation({ leaf = "layersIn",         enabled = true, speed = 4,  bezier = "wind",   style = "popin 85%" })
+hl.animation({ leaf = "layersOut",        enabled = true, speed = 3,  bezier = "winOut", style = "fade" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 5,  bezier = "wind",   style = "slide" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5,  bezier = "wind",   style = "slidevert" })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
@@ -175,7 +175,7 @@ hl.bind(mainMod .. " + K",      hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/h
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/wallpaper-picker.sh"))
 hl.bind(
     "CTRL + ALT + Delete",
-    hl.dsp.exec_cmd([[sh -c 'c=$(printf "Lock\nSleep\nReboot\nShutdown" | fuzzel --dmenu); case "$c" in Lock) hyprlock;; Sleep) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac']])
+    hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 2 -c 0 -r 0 -L 580 -R 580 -T 280 -B 280 -p layer-shell")
 )
 
 -- Screenshots
@@ -286,4 +286,25 @@ hl.window_rule({
     float  = true,
     center = true,
     size   = "800 520",
+})
+
+hl.layer_rule({
+    name         = "mako-blur",
+    match        = { namespace = "^notifications$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "rofi-blur",
+    match        = { namespace = "^rofi$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})
+
+hl.layer_rule({
+    name         = "wlogout-blur",
+    match        = { namespace = "^logout_dialog$" },
+    blur         = true,
+    ignore_alpha = 0.2,
 })
